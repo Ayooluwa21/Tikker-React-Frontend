@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import HeroSection from '../components/HeroSection';
 import EventCard from '../components/EventCard';
+import EventDetailsModal from '../components/EventDetailsModal';
 import { HiSparkles, HiArrowRight } from 'react-icons/hi';
 
 const mockEvents = [
@@ -90,6 +91,8 @@ export default function Home() {
   const [events, setEvents] = useState([]);
   const [filteredEvents, setFilteredEvents] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [selectedEvent, setSelectedEvent] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
     const loadEvents = async () => {
@@ -139,29 +142,42 @@ export default function Home() {
     (a, b) => new Date(a.date) - new Date(b.date)
   );
 
+  const openEventModal = (event) => {
+    setSelectedEvent(event);
+    setIsModalOpen(true);
+  };
+
+  const closeEventModal = () => {
+    setIsModalOpen(false);
+    setSelectedEvent(null);
+  };
+
   return (
     <div>
       <HeroSection onSearch={handleSearch} />
 
       {featuredEvents.length > 0 && (
         <section className="py-16 bg-gray-50">
-          <div className="container mx-auto px-4">
-            <div className="flex items-center gap-3 mb-12">
-              <HiSparkles className="text-primary-600 text-3xl" />
-              <h2 className="text-4xl font-bold text-gray-900">
-                Featured Events
-              </h2>
-            </div>
+          <div>
+        <div className="flex items-center gap-3 mb-12">
+          <HiSparkles className="text-primary-600 text-3xl" />
+          <h2 className="text-4xl font-bold text-gray-900">
+            Featured Events
+          </h2>
+        </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {featuredEvents.map((event) => (
-                <div
-                  key={event.id}
-                  className="transform hover:scale-105 transition"
-                >
-                  <EventCard event={event} />
-                </div>
-              ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {featuredEvents.map((event) => (
+            <div
+              key={event.id}
+              className="transform hover:scale-105 transition"
+            >
+              <EventCard
+                event={event}
+                onClick={() => openEventModal(event)}
+              />
+            </div>
+          ))}
             </div>
           </div>
         </section>
@@ -193,7 +209,11 @@ export default function Home() {
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
                 {upcomingEvents.map((event) => (
-                  <EventCard key={event.id} event={event} />
+                  <EventCard
+                    key={event.id}
+                    event={event}
+                    onClick={() => openEventModal(event)}
+                  />
                 ))}
               </div>
 
@@ -224,19 +244,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-primary-700 text-white py-16">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold mb-4">
-            Can't find what you're looking for?
-          </h2>
-          <p className="text-xl text-primary-100 mb-8">
-            Create your own event and share it with the community
-          </p>
-          <button className="bg-white text-primary-600 font-bold py-3 px-8 rounded-lg hover:bg-primary-100 transition transform hover:scale-105">
-            Create Event
-          </button>
-        </div>
-      </section>
+      <EventDetailsModal
+        event={selectedEvent}
+        isOpen={isModalOpen}
+        onClose={closeEventModal}
+      />
     </div>
   );
 }

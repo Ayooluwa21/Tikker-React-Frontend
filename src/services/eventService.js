@@ -43,3 +43,18 @@ export const filterEvents = async (filters) => {
     throw error;
   }
 };
+
+export const createBooking = async (bookingData) => {
+  try {
+    const response = await apiClient.post('/bookings', {
+      eventId: bookingData.eventId,
+      ticketTypeId: bookingData.ticketTypeId,
+      quantity: bookingData.quantity,
+      totalPrice: bookingData.totalPrice,
+    });
+    return response.data;
+  } catch (error) {
+    console.error('Error creating booking:', error);
+    throw error;
+  }
+};

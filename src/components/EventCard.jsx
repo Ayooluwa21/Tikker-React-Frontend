@@ -1,7 +1,6 @@
-import { Link } from 'react-router-dom';
 import { HiCalendar, HiLocationMarker, HiTicket } from 'react-icons/hi';
 
-export default function EventCard({ event }) {
+export default function EventCard({ event, onClick }) {
   const formatDate = (dateString) => {
     const date = new Date(dateString);
     return date.toLocaleDateString('en-US', {
@@ -12,7 +11,10 @@ export default function EventCard({ event }) {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition transform hover:scale-105">
+    <div
+      onClick={onClick}
+      className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition transform hover:scale-105 cursor-pointer"
+    >
       {/* Event Image */}
       <div className="relative h-48 bg-primary-500 overflow-hidden">
         {event.image ? (
@@ -64,12 +66,15 @@ export default function EventCard({ event }) {
               ${event.price}
             </p>
           </div>
-          <Link
-            to={`/events/${event.id}`}
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onClick?.();
+            }}
             className="bg-primary-600 text-white px-4 py-2 rounded-lg hover:bg-primary-700 transition font-semibold"
           >
-            Book Now
-          </Link>
+            Details
+          </button>
         </div>
       </div>
     </div>

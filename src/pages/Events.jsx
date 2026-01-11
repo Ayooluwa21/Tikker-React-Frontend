@@ -1,5 +1,6 @@
 import { useEffect, useState, useMemo } from 'react';
 import EventCard from '../components/EventCard';
+import EventDetailsModal from '../components/EventDetailsModal';
 import EventsFilter from '../components/EventsFilter';
 import { fetchEvents } from '../services/eventService';
 
@@ -9,6 +10,8 @@ export default function Events() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [filters, setFilters] = useState({ category: 'all', date: '', minPrice: '', maxPrice: '' });
+  const [selectedEvent, setSelectedEvent] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
     let mounted = true;
@@ -78,6 +81,16 @@ export default function Events() {
     apply();
   }, [events, filters]);
 
+  const openEventModal = (event) => {
+    setSelectedEvent(event);
+    setIsModalOpen(true);
+  };
+
+  const closeEventModal = () => {
+    setIsModalOpen(false);
+    setSelectedEvent(null);
+  };
+
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="mb-6">
@@ -105,10 +118,20 @@ export default function Events() {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {filtered.map((event) => (
-            <EventCard key={event.id} event={event} />
+            <EventCard
+              key={event.id}
+              event={event}
+              onClick={() => openEventModal(event)}
+            />
           ))}
         </div>
       )}
+
+      <EventDetailsModal
+        event={selectedEvent}
+        isOpen={isModalOpen}
+        onClose={closeEventModal}
+      />
     </div>
   );
 }

@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 import {
   FaFacebook,
-  FaTwitter,
   FaInstagram,
   FaLinkedin,
 } from 'react-icons/fa';
+import { SiX } from 'react-icons/si';
 import {
   HiHome,
   HiCalendar,
@@ -25,9 +25,9 @@ export default function AppFooter() {
       url: 'https://facebook.com',
     },
     {
-      name: 'Twitter',
-      icon: FaTwitter,
-      url: 'https://twitter.com',
+      name: 'X',
+      icon: SiX,
+      url: 'https://x.com',
     },
     {
       name: 'Instagram',
